@@ -10,7 +10,6 @@ body {
     transform: scale(0.96);
 }
 
-/* Animations for view switching */
 #input-view, #repeat-view, #learned-view {
     animation: fadeIn 0.3s ease-in-out;
 }
