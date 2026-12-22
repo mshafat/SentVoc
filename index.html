@@ -400,18 +400,15 @@
     <script>
         const languages = { "en": "English", "bn": "Bengali", "ur": "Urdu", "ar": "Arabic", "es": "Spanish", "fr": "French", "de": "German", "hi": "Hindi", "tr": "Turkish", "ru": "Russian", "fa": "Persian" };
 
-        /* ===== v6.4: Dropbox Config ===== */
-        const DROPBOX_APP_KEY = "831049710297116";
+        /* ===== v6.4: Dropbox Config (App Key FIXED) ===== */
+        const DROPBOX_APP_KEY = "vdq6xafcdnyuyvd";
         const DROPBOX_REDIRECT_URI = "https://sv831049710297116.netlify.app/";
         const DROPBOX_SYNC_PATH = "/SentVoc/sentvoc_backup.json";
 
         /* ===== v6.4: Profile System ===== */
-        // profiles: { id: { learn, target, notes, learnedWords, name } }
-        // activeProfileId: string
         let profiles = JSON.parse(localStorage.getItem('sentvoc_profiles')) || {};
         let activeProfileId = localStorage.getItem('sentvoc_active_profile') || null;
 
-        // Legacy migration: if old single-profile data exists and no profiles yet
         if (Object.keys(profiles).length === 0) {
             const oldNotes = JSON.parse(localStorage.getItem('sentvoc_notes')) || {};
             const oldLearned = JSON.parse(localStorage.getItem('sentvoc_learned')) || [];
@@ -432,7 +429,6 @@
             }
         }
 
-        // If still no active profile, create default
         if (!activeProfileId || !profiles[activeProfileId]) {
             const defaultId = "default_" + Date.now();
             profiles[defaultId] = {
@@ -447,7 +443,6 @@
             localStorage.setItem('sentvoc_active_profile', activeProfileId);
         }
 
-        // Current profile accessors
         function currentProfile() { return profiles[activeProfileId]; }
         function getNotes() { return currentProfile().notes; }
         function setNotes(n) { currentProfile().notes = n; saveProfiles(); }
@@ -459,15 +454,13 @@
             localStorage.setItem('sentvoc_active_profile', activeProfileId);
         }
 
-        // Runtime state
         let currentSessionCards = [];
         let currentIndex = 0;
         let isFlipped = false;
         let confirmCallback = null;
         let currentSessionMode = 'normal';
 
-        /* ===== v6.4: Sync state ===== */
-        let syncDirty = false;          // true if changes not pushed
+        let syncDirty = false;
         let dropboxAccessToken = null;
         let dropboxRefreshToken = localStorage.getItem('dropbox_refresh_token') || null;
         let dropboxTokenExpiry = Number(localStorage.getItem('dropbox_token_expiry') || 0);
@@ -482,7 +475,6 @@
             updateProfileLabel();
             updateSyncDot();
             handleDropboxRedirect();
-            // After redirect handling, attempt initial pull if connected
             setTimeout(() => {
                 if (dropboxRefreshToken) {
                     initialSyncOnOpen();
@@ -506,7 +498,6 @@
             };
         };
 
-        /* ===== v6.4: Profile UI ===== */
         function updateProfileLabel() {
             const p = currentProfile();
             const label = `${languages[p.learn] || p.learn}`;
@@ -538,12 +529,10 @@
             saveProfiles();
             updateProfileLabel();
             closeProfileModal();
-            // Reset session state
             currentSessionCards = [];
             currentIndex = 0;
             isFlipped = false;
             showSection('input');
-            // Load this profile's languages into settings selects
             const p = currentProfile();
             document.getElementById('learn-lang').value = p.learn;
             document.getElementById('target-lang').value = p.target;
@@ -594,7 +583,7 @@
             tSel.value = "bn";
         }
 
-        /* ===== v6.4: Dropbox OAuth PKCE ===== */
+        /* ===== Dropbox OAuth PKCE ===== */
         function generateCodeVerifier() {
             const array = new Uint8Array(32);
             crypto.getRandomValues(array);
@@ -624,7 +613,6 @@
             const params = new URLSearchParams(window.location.search);
             const code = params.get('code');
             if (!code) return;
-            // Clean URL
             window.history.replaceState({}, document.title, window.location.pathname);
             const verifier = localStorage.getItem('dropbox_code_verifier');
             if (!verifier) return;
@@ -727,7 +715,6 @@
             }
         }
 
-        /* ===== v6.4: Sync Logic ===== */
         function markDirty() {
             syncDirty = true;
         }
@@ -739,7 +726,6 @@
                 const token = await ensureAccessToken();
                 if (!token) { setSyncing(false); return; }
 
-                // 1. Pull remote
                 let remoteData = null;
                 try {
                     const dlRes = await fetch('https://content.dropboxapi.com/2/files/download', {
@@ -752,22 +738,17 @@
                     if (dlRes.ok) {
                         remoteData = await dlRes.json();
                     }
-                } catch (e) { /* file may not exist yet */ }
+                } catch (e) {}
 
-                // 2. Merge: remote profiles vs local profiles
-                // Strategy: remote wins for profiles that exist remotely and locally has no dirty changes
-                // Since we don't track per-profile dirty, we use timestamps inside data if available.
                 if (remoteData && remoteData.profiles) {
-                    // Merge: for each profile id, prefer the one with newer lastModified
                     const localProfiles = profiles;
                     const merged = { ...remoteData.profiles };
                     Object.keys(localProfiles).forEach(pid => {
                         const lp = localProfiles[pid];
                         const rp = merged[pid];
                         if (!rp) {
-                            merged[pid] = lp; // local only
+                            merged[pid] = lp;
                         } else {
-                            // Compare timestamps
                             if ((lp.lastModified || 0) > (rp.lastModified || 0)) {
                                 merged[pid] = lp;
                             }
@@ -777,14 +758,11 @@
                     saveProfiles();
                 }
 
-                // 3. Push local dirty changes if any
                 if (syncDirty) {
                     await pushToDropbox(token);
                 } else if (remoteData) {
-                    // After pull, no dirty -> nothing to push
                     syncDirty = false;
                 } else {
-                    // No remote file at all -> push
                     await pushToDropbox(token);
                 }
 
@@ -836,10 +814,8 @@
             showCustomAlert("Session ended. Data saved.", "👋");
         }
 
-        // Auto-push on page hide if dirty
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState === 'hidden' && syncDirty && dropboxRefreshToken) {
-                // Use sendBeacon-like fire-and-forget via fetch with keepalive
                 (async () => {
                     const token = await ensureAccessToken();
                     if (token) {
@@ -858,8 +834,6 @@
                 })();
             }
         });
-
-        /* ===== Existing functions (adapted for profiles) ===== */
 
         async function pasteFromClipboard() {
             try {
@@ -1299,7 +1273,6 @@
                     activeProfileId = data.activeProfileId || Object.keys(profiles)[0];
                     saveProfiles();
                 } else {
-                    // Legacy import
                     const legacyId = "imported_" + Date.now();
                     profiles[legacyId] = {
                         learn: localStorage.getItem('pref_learn') || "ur",
