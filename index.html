@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SentVoc v6.4.2</title>
+    <title>SentVoc v6.4.3</title>
 
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -96,7 +96,12 @@
         mark { background: #fef08a; padding: 0 4px; border-radius: 4px; font-weight: 900; font-style: italic; cursor: pointer; color: #000; display: inline-block; }
         .dark mark { background: rgba(234, 179, 8, 0.4); color: #fff; }
         
+        /* ===== v6.4.3: Modal z-index hierarchy ===== */
         .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; padding: 24px; backdrop-filter: blur(4px); z-index: 200; }
+        /* Alert should be on top of everything */
+        #custom-alert-modal { z-index: 230; }
+        /* Confirm should be above profile/settings/sync modals */
+        #custom-confirm-modal { z-index: 220; }
         .modal-box { background: var(--bg-card); padding: 24px; border-radius: 32px; width: 100%; max-width: 320px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); border: 1px solid var(--border); text-align: center; }
         .modal-box p { margin-bottom: 24px; font-size: 16px; font-weight: 500; line-height: 1.5; color: var(--text-main); }
         
@@ -130,17 +135,10 @@
             box-shadow: 0 -4px 12px rgba(0,0,0,0.04);
         }
         .profile-btn {
-            background: none;
-            border: 1px solid var(--border);
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: bold;
-            color: var(--primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+            background: none; border: 1px solid var(--border);
+            padding: 8px 14px; border-radius: 20px;
+            font-size: 13px; font-weight: bold; color: var(--primary);
+            cursor: pointer; display: flex; align-items: center; gap: 6px;
             white-space: nowrap;
         }
         .profile-btn:active { transform: scale(0.96); }
@@ -209,44 +207,23 @@
         .sync-action-btn.primary { background: var(--primary); color: white; border-color: var(--primary); }
         .sync-action-btn.danger { color: #ef4444; }
 
-        /* ===== v6.4.2 NEW: Undo Toast ===== */
+        /* Undo Bar */
         .undo-bar {
-            position: fixed;
-            bottom: 76px;
-            left: 50%;
+            position: fixed; bottom: 76px; left: 50%;
             transform: translateX(-50%) translateY(20px);
-            width: calc(100% - 32px);
-            max-width: 416px;
-            background: rgba(15, 23, 42, 0.95);
-            color: white;
-            padding: 12px 16px;
-            border-radius: 14px;
-            display: none;
-            align-items: center;
-            justify-content: space-between;
+            width: calc(100% - 32px); max-width: 416px;
+            background: rgba(15, 23, 42, 0.95); color: white;
+            padding: 12px 16px; border-radius: 14px;
+            display: none; align-items: center; justify-content: space-between;
             box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-            z-index: 180;
-            opacity: 0;
-            transition: all 0.3s ease;
-            font-size: 13px;
-            font-weight: bold;
+            z-index: 180; opacity: 0; transition: all 0.3s ease;
+            font-size: 13px; font-weight: bold;
         }
-        .undo-bar.show {
-            display: flex;
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
+        .undo-bar.show { display: flex; opacity: 1; transform: translateX(-50%) translateY(0); }
         .undo-bar-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-weight: bold;
-            font-size: 12px;
-            cursor: pointer;
-            margin-left: 12px;
-            white-space: nowrap;
+            background: var(--primary); color: white; border: none;
+            padding: 8px 14px; border-radius: 10px; font-weight: bold;
+            font-size: 12px; cursor: pointer; margin-left: 12px; white-space: nowrap;
         }
         .undo-bar-btn:active { transform: scale(0.95); }
         .undo-bar-timer {
@@ -255,17 +232,12 @@
             transition: width 10s linear;
         }
 
-        /* ===== v6.4.2 NEW: Exit Overlay ===== */
+        /* Exit Overlay */
         .exit-overlay {
-            position: fixed; inset: 0;
-            background: var(--bg-main);
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 500;
-            padding: 32px;
-            text-align: center;
+            position: fixed; inset: 0; background: var(--bg-main);
+            display: none; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 500; padding: 32px; text-align: center;
             animation: fadeIn 0.3s ease;
         }
         .exit-overlay.show { display: flex; }
@@ -275,8 +247,7 @@
         .exit-overlay button {
             background: var(--primary); color: white;
             padding: 14px 32px; border-radius: 14px;
-            font-weight: bold; font-size: 14px;
-            border: none; cursor: pointer;
+            font-weight: bold; font-size: 14px; border: none; cursor: pointer;
             box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
         }
         .exit-overlay button:active { transform: scale(0.96); }
@@ -291,7 +262,7 @@
         </div>
 
         <header class="flex justify-between items-center">
-            <h1 onclick="showSection('input')">SentVoc <span class="badge">v6.4.2</span></h1>
+            <h1 onclick="showSection('input')">SentVoc <span class="badge">v6.4.3</span></h1>
             <div class="flex items-center" style="gap:16px;">
                 <button onclick="toggleTheme()" class="btn-icon"><span id="theme-icon">🌙</span></button>
                 <button onclick="showSection('learned')" class="btn-text">Learned</button>
@@ -405,10 +376,11 @@
         </div>
     </div>
 
+    <!-- ===== v6.4.3: Confirm modal z-index raised, dynamic title/message ===== -->
     <div id="custom-confirm-modal" class="modal-overlay">
         <div class="modal-box">
             <div style="font-size:30px; margin-bottom:12px;">🗑️</div>
-            <h3 style="font-size:18px; font-weight:bold; margin-bottom:8px;">Are you sure?</h3>
+            <h3 id="custom-confirm-title" style="font-size:18px; font-weight:bold; margin-bottom:8px;">Are you sure?</h3>
             <p id="custom-confirm-message" style="font-size:12px; color:var(--text-muted); margin-bottom:24px;">This card will be permanently deleted.</p>
             <div class="grid grid-cols-2 gap-3">
                 <button onclick="closeCustomConfirm(false)" class="btn-secondary" style="padding:12px 0;">Cancel</button>
@@ -552,8 +524,7 @@
         let isSyncing = false;
         let autoPushTimer = null;
 
-        // ===== v6.4.2: Undo state =====
-        let pendingUndo = null;         // { profile, id, timer, name, count }
+        let pendingUndo = null;
         let undoTimerInterval = null;
 
         window.onload = () => {
@@ -625,7 +596,7 @@
             showCustomAlert(`Switched to ${p.name}`, "🔄");
         }
 
-        // ===== v6.4.2: Profile delete with confirmation + undo =====
+        // ===== v6.4.3: Fixed delete-profile confirmation =====
         function countProfileCards(p) {
             const notesCount = Object.values(p.notes || {}).flat().length;
             const learnedCount = (p.learnedWords || []).length;
@@ -640,15 +611,18 @@
             const profileName = p.name || (languages[p.learn] + ' → ' + languages[p.target]);
 
             if (cardCount === 0) {
-                // Empty profile — delete directly with undo
+                // Empty profile — delete directly (undo available)
                 performDeleteProfile(id);
                 return;
             }
-            // Has content — show confirmation
+            // Has content — show confirmation ABOVE profile modal
             showCustomConfirmWithText(
                 `Delete "${profileName}"?`,
                 `This profile contains ${cardCount} card${cardCount > 1 ? 's' : ''}. It will be permanently deleted.`,
-                () => performDeleteProfile(id)
+                (confirmed) => {
+                    if (!confirmed) return;   // <-- v6.4.3 FIX: only delete if confirmed
+                    performDeleteProfile(id);
+                }
             );
         }
 
@@ -658,7 +632,6 @@
             const profileName = p.name || (languages[p.learn] + ' → ' + languages[p.target]);
             const cardCount = countProfileCards(p);
 
-            // Store for undo
             if (pendingUndo && pendingUndo.timer) {
                 clearTimeout(pendingUndo.timer);
                 if (undoTimerInterval) clearInterval(undoTimerInterval);
@@ -676,10 +649,8 @@
             markDirty();
             renderProfileList();
 
-            // Show undo bar
             showUndoBar(`Deleted "${profileName}" (${cardCount} card${cardCount !== 1 ? 's' : ''})`);
 
-            // Auto-commit after 10 seconds
             pendingUndo.timer = setTimeout(() => {
                 pendingUndo = null;
                 hideUndoBar();
@@ -692,7 +663,6 @@
             const timerBar = document.getElementById('undo-timer-bar');
             textEl.innerText = text;
             bar.classList.add('show');
-            // Reset timer bar animation
             timerBar.style.transition = 'none';
             timerBar.style.width = '100%';
             void timerBar.offsetWidth;
@@ -710,7 +680,6 @@
             if (!pendingUndo) return;
             const { id, profile } = pendingUndo;
             profiles[id] = profile;
-            activeProfileId = activeProfileId; // keep current active
             saveProfiles();
             markDirty();
             if (pendingUndo.timer) clearTimeout(pendingUndo.timer);
@@ -1076,35 +1045,19 @@
         }
         function closeSyncModal() { document.getElementById('sync-modal').style.display = 'none'; }
 
-        // ===== v6.4.2: Enhanced Exit =====
         async function handleExit() {
-            // Show overlay
             const overlay = document.getElementById('exit-overlay');
-            const mainApp = document.getElementById('main-app');
-            const bottomBar = document.getElementById('bottom-bar');
-
-            // First: finish any pending sync
             if (dropboxRefreshToken && syncDirty) {
-                isSyncing = true;
-                setSyncing(true);
+                isSyncing = true; setSyncing(true);
                 try {
                     const token = await ensureAccessToken();
                     if (token) await pushToDropbox(token);
                 } catch (e) {}
-                isSyncing = false;
-                setSyncing(false);
+                isSyncing = false; setSyncing(false);
             }
-
-            // Try to close the window/tab (works only if opened by script — will silently fail otherwise)
             try { window.close(); } catch (e) {}
-
-            // Show session-ended overlay
             overlay.classList.add('show');
-
-            // Also try after a short delay (some browsers allow close if triggered by user gesture)
-            setTimeout(() => {
-                try { window.close(); } catch (e) {}
-            }, 200);
+            setTimeout(() => { try { window.close(); } catch (e) {} }, 200);
         }
 
         function reopenApp() {
@@ -1187,23 +1140,25 @@
 
         function showCustomConfirm(callback) {
             confirmCallback = callback;
+            document.getElementById('custom-confirm-title').innerText = "Are you sure?";
             document.getElementById('custom-confirm-message').innerText = "This card will be permanently deleted.";
             document.getElementById('custom-confirm-yes').innerText = "Delete";
             document.getElementById('custom-confirm-modal').style.display = 'flex';
         }
 
-        // ===== v6.4.2: Enhanced confirm with custom title/message =====
         function showCustomConfirmWithText(title, message, callback) {
             confirmCallback = callback;
+            document.getElementById('custom-confirm-title').innerText = title;
             document.getElementById('custom-confirm-message').innerText = message;
-            document.querySelector('#custom-confirm-modal h3').innerText = title;
             document.getElementById('custom-confirm-yes').innerText = "Delete";
             document.getElementById('custom-confirm-modal').style.display = 'flex';
         }
 
         function closeCustomConfirm(result) {
             document.getElementById('custom-confirm-modal').style.display = 'none';
-            if (confirmCallback) { confirmCallback(result); confirmCallback = null; }
+            const cb = confirmCallback;
+            confirmCallback = null;
+            if (cb) cb(result);
         }
 
         document.addEventListener('selectionchange', () => {
@@ -1499,7 +1454,7 @@
             const data = JSON.stringify({ profiles, activeProfileId, learnedWords: getLearnedWords(), notes: getNotes() });
             const a = document.createElement("a");
             a.href = URL.createObjectURL(new Blob([data], {type: "application/json"}));
-            a.download = `SentVoc_v6.4.2_Backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `SentVoc_v6.4.3_Backup_${new Date().toISOString().split('T')[0]}.json`;
             a.click();
             localStorage.setItem('sentvoc_last_backup', Date.now().toString());
         }
