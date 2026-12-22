@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SentVoc v6.4.1</title>
+    <title>SentVoc v6.4.2</title>
 
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -144,99 +144,54 @@
             white-space: nowrap;
         }
         .profile-btn:active { transform: scale(0.96); }
-        .sync-area {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .sync-area { display: flex; align-items: center; gap: 12px; }
         .sync-spinner {
-            width: 28px;
-            height: 28px;
-            border: 3px solid var(--border);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            display: none;
+            width: 28px; height: 28px;
+            border: 3px solid var(--border); border-top-color: var(--primary);
+            border-radius: 50%; animation: spin 0.8s linear infinite; display: none;
         }
         .sync-spinner.active { display: block; }
         @keyframes spin { to { transform: rotate(360deg); } }
         .sync-dot {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            border: 1px solid var(--border);
-            background: var(--bg-main);
-            cursor: pointer;
-            position: relative;
+            width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; border: 1px solid var(--border); background: var(--bg-main);
+            cursor: pointer; position: relative;
         }
         .sync-dot.connected { border-color: #10b981; color: #10b981; }
         .sync-dot.disconnected { border-color: #ef4444; color: #ef4444; }
         .sync-dot.dirty::after {
-            content: '';
-            position: absolute;
-            top: 0; right: 0;
-            width: 8px; height: 8px;
-            background: #f59e0b;
-            border-radius: 50%;
-            border: 1px solid var(--bg-card);
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 8px; height: 8px; background: #f59e0b;
+            border-radius: 50%; border: 1px solid var(--bg-card);
         }
         .exit-btn {
-            background: none;
-            border: 1px solid var(--border);
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            color: var(--text-muted);
-            cursor: pointer;
+            background: none; border: 1px solid var(--border);
+            padding: 8px 14px; border-radius: 20px; font-size: 12px;
+            font-weight: bold; color: var(--text-muted); cursor: pointer;
         }
         .exit-btn:active { transform: scale(0.96); }
 
         .profile-modal-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 16px;
-            max-height: 200px;
-            overflow-y: auto;
+            display: flex; flex-direction: column; gap: 8px;
+            margin-bottom: 16px; max-height: 200px; overflow-y: auto;
         }
         .profile-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--bg-main);
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+            background: var(--bg-main); cursor: pointer; font-size: 14px; font-weight: bold;
         }
         .profile-item.active {
-            border-color: var(--primary);
-            background: rgba(79, 70, 229, 0.08);
+            border-color: var(--primary); background: rgba(79, 70, 229, 0.08);
         }
         .profile-item .del-profile {
-            background: none;
-            border: none;
-            color: #ef4444;
-            font-size: 16px;
-            cursor: pointer;
-            padding: 4px 8px;
+            background: none; border: none; color: #ef4444;
+            font-size: 16px; cursor: pointer; padding: 4px 8px;
         }
 
-        /* Sync modal */
         .sync-modal-box { max-width: 320px; }
-        .sync-modal-title {
-            font-weight: bold; font-size: 18px; margin-bottom: 12px; color: var(--primary);
-        }
-        .sync-modal-info {
-            font-size: 12px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;
-        }
+        .sync-modal-title { font-weight: bold; font-size: 18px; margin-bottom: 12px; color: var(--primary); }
+        .sync-modal-info { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
         .sync-status-line {
             display: flex; justify-content: space-between; font-size: 12px;
             padding: 6px 0; border-bottom: 1px solid var(--border);
@@ -251,22 +206,92 @@
             display: flex; align-items: center; justify-content: center; gap: 8px;
         }
         .sync-action-btn:active { transform: scale(0.97); }
-        .sync-action-btn.primary {
-            background: var(--primary); color: white; border-color: var(--primary);
-        }
+        .sync-action-btn.primary { background: var(--primary); color: white; border-color: var(--primary); }
         .sync-action-btn.danger { color: #ef4444; }
+
+        /* ===== v6.4.2 NEW: Undo Toast ===== */
+        .undo-bar {
+            position: fixed;
+            bottom: 76px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            width: calc(100% - 32px);
+            max-width: 416px;
+            background: rgba(15, 23, 42, 0.95);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 14px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            z-index: 180;
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .undo-bar.show {
+            display: flex;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .undo-bar-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 12px;
+            white-space: nowrap;
+        }
+        .undo-bar-btn:active { transform: scale(0.95); }
+        .undo-bar-timer {
+            height: 3px; position: absolute; bottom: 0; left: 0;
+            background: var(--primary); border-radius: 0 0 14px 14px;
+            transition: width 10s linear;
+        }
+
+        /* ===== v6.4.2 NEW: Exit Overlay ===== */
+        .exit-overlay {
+            position: fixed; inset: 0;
+            background: var(--bg-main);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            padding: 32px;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .exit-overlay.show { display: flex; }
+        .exit-overlay .icon { font-size: 64px; margin-bottom: 24px; }
+        .exit-overlay h2 { font-size: 22px; font-weight: 900; color: var(--primary); margin-bottom: 12px; }
+        .exit-overlay p { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; line-height: 1.6; max-width: 280px; }
+        .exit-overlay button {
+            background: var(--primary); color: white;
+            padding: 14px 32px; border-radius: 14px;
+            font-weight: bold; font-size: 14px;
+            border: none; cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3);
+        }
+        .exit-overlay button:active { transform: scale(0.96); }
     </style>
 </head>
 <body>
 
-    <div class="app-container">
+    <div class="app-container" id="main-app">
         <div id="backup-reminder-banner">
             <span>⚠️ 7 days since your last backup!</span>
             <button onclick="triggerOneTapBackup()">Backup Now</button>
         </div>
 
         <header class="flex justify-between items-center">
-            <h1 onclick="showSection('input')">SentVoc <span class="badge">v6.4.1</span></h1>
+            <h1 onclick="showSection('input')">SentVoc <span class="badge">v6.4.2</span></h1>
             <div class="flex items-center" style="gap:16px;">
                 <button onclick="toggleTheme()" class="btn-icon"><span id="theme-icon">🌙</span></button>
                 <button onclick="showSection('learned')" class="btn-text">Learned</button>
@@ -341,7 +366,7 @@
     </div>
 
     <!-- Bottom Bar -->
-    <div class="bottom-bar">
+    <div class="bottom-bar" id="bottom-bar">
         <button class="profile-btn" onclick="openProfileModal()">
             <span id="current-profile-label">🌐 Urdu</span>
             <span style="font-size:10px;">▾</span>
@@ -351,6 +376,21 @@
             <div id="sync-status-dot" class="sync-dot disconnected" onclick="openSyncModal()" title="Sync Options">☁</div>
             <button class="exit-btn" onclick="handleExit()">Exit</button>
         </div>
+    </div>
+
+    <!-- Undo Bar -->
+    <div id="undo-bar" class="undo-bar">
+        <span id="undo-bar-text">Profile deleted</span>
+        <button class="undo-bar-btn" onclick="performUndo()">↩ Undo</button>
+        <div id="undo-timer-bar" class="undo-bar-timer" style="width:100%;"></div>
+    </div>
+
+    <!-- Exit Overlay -->
+    <div id="exit-overlay" class="exit-overlay">
+        <div class="icon">👋</div>
+        <h2>Session Ended</h2>
+        <p>All your data has been saved. You can safely close this tab now.</p>
+        <button onclick="reopenApp()">Open App Again</button>
     </div>
 
     <button id="scroll-btn" onclick="handleScrollJump()" class="scroll-jump-btn">↓</button>
@@ -369,10 +409,10 @@
         <div class="modal-box">
             <div style="font-size:30px; margin-bottom:12px;">🗑️</div>
             <h3 style="font-size:18px; font-weight:bold; margin-bottom:8px;">Are you sure?</h3>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:24px;">This card will be permanently deleted.</p>
+            <p id="custom-confirm-message" style="font-size:12px; color:var(--text-muted); margin-bottom:24px;">This card will be permanently deleted.</p>
             <div class="grid grid-cols-2 gap-3">
                 <button onclick="closeCustomConfirm(false)" class="btn-secondary" style="padding:12px 0;">Cancel</button>
-                <button onclick="closeCustomConfirm(true)" class="btn-primary" style="margin-top:0; padding:12px 0; background:#ef4444; box-shadow:none;">Delete</button>
+                <button id="custom-confirm-yes" onclick="closeCustomConfirm(true)" class="btn-primary" style="margin-top:0; padding:12px 0; background:#ef4444; box-shadow:none;">Delete</button>
             </div>
         </div>
     </div>
@@ -431,7 +471,6 @@
         </div>
     </div>
 
-    <!-- NEW: Sync modal -->
     <div id="sync-modal" class="modal-overlay">
         <div class="modal-box sync-modal-box">
             <div class="sync-modal-title">☁ Dropbox Sync</div>
@@ -465,10 +504,8 @@
             if (Object.keys(oldNotes).length > 0 || oldLearned.length > 0) {
                 const legacyId = "legacy_" + Date.now();
                 profiles[legacyId] = {
-                    learn: oldLearnLang,
-                    target: oldTargetLang,
-                    notes: oldNotes,
-                    learnedWords: oldLearned,
+                    learn: oldLearnLang, target: oldTargetLang,
+                    notes: oldNotes, learnedWords: oldLearned,
                     name: `${languages[oldLearnLang]} → ${languages[oldTargetLang]}`,
                     lastModified: Date.now()
                 };
@@ -481,10 +518,8 @@
         if (!activeProfileId || !profiles[activeProfileId]) {
             const defaultId = "default_" + Date.now();
             profiles[defaultId] = {
-                learn: "ur",
-                target: "bn",
-                notes: {},
-                learnedWords: [],
+                learn: "ur", target: "bn",
+                notes: {}, learnedWords: [],
                 name: "Urdu → Bengali",
                 lastModified: Date.now()
             };
@@ -516,6 +551,10 @@
         let dropboxTokenExpiry = Number(localStorage.getItem('dropbox_token_expiry') || 0);
         let isSyncing = false;
         let autoPushTimer = null;
+
+        // ===== v6.4.2: Undo state =====
+        let pendingUndo = null;         // { profile, id, timer, name, count }
+        let undoTimerInterval = null;
 
         window.onload = () => {
             applyTheme();
@@ -566,7 +605,7 @@
                 const isActive = id === activeProfileId;
                 return `<div class="profile-item ${isActive ? 'active' : ''}" onclick="switchProfile('${id}')">
                     <span>${p.name || (languages[p.learn] + ' → ' + languages[p.target])}</span>
-                    ${!isActive ? `<button class="del-profile" onclick="event.stopPropagation(); deleteProfile('${id}')">✕</button>` : '<span style="font-size:10px;color:var(--primary);">●</span>'}
+                    ${!isActive ? `<button class="del-profile" onclick="event.stopPropagation(); requestDeleteProfile('${id}')">✕</button>` : '<span style="font-size:10px;color:var(--primary);">●</span>'}
                 </div>`;
             }).join('');
         }
@@ -585,12 +624,103 @@
             document.getElementById('target-lang').value = p.target;
             showCustomAlert(`Switched to ${p.name}`, "🔄");
         }
-        function deleteProfile(id) {
+
+        // ===== v6.4.2: Profile delete with confirmation + undo =====
+        function countProfileCards(p) {
+            const notesCount = Object.values(p.notes || {}).flat().length;
+            const learnedCount = (p.learnedWords || []).length;
+            return notesCount + learnedCount;
+        }
+
+        function requestDeleteProfile(id) {
             if (id === activeProfileId) return;
+            const p = profiles[id];
+            if (!p) return;
+            const cardCount = countProfileCards(p);
+            const profileName = p.name || (languages[p.learn] + ' → ' + languages[p.target]);
+
+            if (cardCount === 0) {
+                // Empty profile — delete directly with undo
+                performDeleteProfile(id);
+                return;
+            }
+            // Has content — show confirmation
+            showCustomConfirmWithText(
+                `Delete "${profileName}"?`,
+                `This profile contains ${cardCount} card${cardCount > 1 ? 's' : ''}. It will be permanently deleted.`,
+                () => performDeleteProfile(id)
+            );
+        }
+
+        function performDeleteProfile(id) {
+            const p = profiles[id];
+            if (!p) return;
+            const profileName = p.name || (languages[p.learn] + ' → ' + languages[p.target]);
+            const cardCount = countProfileCards(p);
+
+            // Store for undo
+            if (pendingUndo && pendingUndo.timer) {
+                clearTimeout(pendingUndo.timer);
+                if (undoTimerInterval) clearInterval(undoTimerInterval);
+            }
+            pendingUndo = {
+                id: id,
+                profile: JSON.parse(JSON.stringify(p)),
+                name: profileName,
+                count: cardCount,
+                timer: null
+            };
+
             delete profiles[id];
             saveProfiles();
+            markDirty();
             renderProfileList();
+
+            // Show undo bar
+            showUndoBar(`Deleted "${profileName}" (${cardCount} card${cardCount !== 1 ? 's' : ''})`);
+
+            // Auto-commit after 10 seconds
+            pendingUndo.timer = setTimeout(() => {
+                pendingUndo = null;
+                hideUndoBar();
+            }, 10000);
         }
+
+        function showUndoBar(text) {
+            const bar = document.getElementById('undo-bar');
+            const textEl = document.getElementById('undo-bar-text');
+            const timerBar = document.getElementById('undo-timer-bar');
+            textEl.innerText = text;
+            bar.classList.add('show');
+            // Reset timer bar animation
+            timerBar.style.transition = 'none';
+            timerBar.style.width = '100%';
+            void timerBar.offsetWidth;
+            timerBar.style.transition = 'width 10s linear';
+            timerBar.style.width = '0%';
+        }
+
+        function hideUndoBar() {
+            const bar = document.getElementById('undo-bar');
+            bar.classList.remove('show');
+            if (undoTimerInterval) { clearInterval(undoTimerInterval); undoTimerInterval = null; }
+        }
+
+        function performUndo() {
+            if (!pendingUndo) return;
+            const { id, profile } = pendingUndo;
+            profiles[id] = profile;
+            activeProfileId = activeProfileId; // keep current active
+            saveProfiles();
+            markDirty();
+            if (pendingUndo.timer) clearTimeout(pendingUndo.timer);
+            pendingUndo = null;
+            hideUndoBar();
+            renderProfileList();
+            updateProfileLabel();
+            showCustomAlert("Profile restored!", "↩️");
+        }
+
         function addNewProfile() {
             const learn = document.getElementById('new-profile-learn').value;
             const target = document.getElementById('new-profile-target').value;
@@ -672,7 +802,6 @@
                     localStorage.removeItem('dropbox_code_verifier');
                     updateSyncDot();
                     showCustomAlert("Dropbox Connected! Syncing...", "☁️");
-                    // Immediately perform initial sync
                     setTimeout(() => initialSyncOnOpen(), 400);
                 } else {
                     showCustomAlert("Dropbox connection failed: " + (data.error_description || "unknown"), "⚠️");
@@ -744,7 +873,6 @@
         function markDirty() {
             syncDirty = true;
             updateSyncDot();
-            // Auto-push (debounced 2 seconds)
             if (dropboxRefreshToken) {
                 if (autoPushTimer) clearTimeout(autoPushTimer);
                 autoPushTimer = setTimeout(() => {
@@ -765,7 +893,7 @@
             setSyncing(false);
         }
 
-        /* ===== Sync Core ===== */
+        /* Sync Core */
         function getProfileCardCount(p) {
             const notesCount = Object.values(p.notes || {}).flat().length;
             const learnedCount = (p.learnedWords || []).length;
@@ -780,15 +908,11 @@
                 const rp = remoteProfiles[pid];
                 if (!lp) { merged[pid] = rp; continue; }
                 if (!rp) { merged[pid] = lp; continue; }
-                // Both exist. Compare by timestamp first, then by card count.
                 const lTime = lp.lastModified || 0;
                 const rTime = rp.lastModified || 0;
-                if (lTime > rTime) {
-                    merged[pid] = lp;
-                } else if (rTime > lTime) {
-                    merged[pid] = rp;
-                } else {
-                    // Same timestamp — use card count as tiebreaker
+                if (lTime > rTime) merged[pid] = lp;
+                else if (rTime > lTime) merged[pid] = rp;
+                else {
                     const lCount = getProfileCardCount(lp);
                     const rCount = getProfileCardCount(rp);
                     merged[pid] = lCount >= rCount ? lp : rp;
@@ -813,18 +937,11 @@
                     return { ok: false, reason: "http_" + dlRes.status };
                 }
                 const remoteData = await dlRes.json();
-                if (!remoteData || !remoteData.profiles) {
-                    return { ok: false, reason: "invalid_data" };
-                }
-                // Merge remote into local
+                if (!remoteData || !remoteData.profiles) return { ok: false, reason: "invalid_data" };
                 const merged = mergeProfiles(profiles, remoteData.profiles);
                 profiles = merged;
-                // If active profile id doesn't exist locally, pick first
-                if (!profiles[activeProfileId]) {
-                    activeProfileId = Object.keys(profiles)[0];
-                }
+                if (!profiles[activeProfileId]) activeProfileId = Object.keys(profiles)[0];
                 saveProfiles();
-                // Refresh UI
                 updateProfileLabel();
                 const p = currentProfile();
                 document.getElementById('learn-lang').value = p.learn;
@@ -840,10 +957,7 @@
             if (!token) token = await ensureAccessToken();
             if (!token) return { ok: false, reason: "no_token" };
             const payload = JSON.stringify({
-                profiles,
-                activeProfileId,
-                lastSync: Date.now(),
-                pushedAt: Date.now()
+                profiles, activeProfileId, lastSync: Date.now(), pushedAt: Date.now()
             });
             try {
                 const res = await fetch('https://content.dropboxapi.com/2/files/upload', {
@@ -852,9 +966,7 @@
                         'Authorization': `Bearer ${token}`,
                         'Content-Type': 'application/octet-stream',
                         'Dropbox-API-Arg': JSON.stringify({
-                            path: DROPBOX_SYNC_PATH,
-                            mode: 'overwrite',
-                            autorename: false
+                            path: DROPBOX_SYNC_PATH, mode: 'overwrite', autorename: false
                         })
                     },
                     body: payload
@@ -878,17 +990,10 @@
             try {
                 const token = await ensureAccessToken();
                 if (!token) { isSyncing = false; setSyncing(false); return; }
-
-                // Always pull first and merge
                 const pullRes = await pullFromDropbox(token);
-                // Then if we have dirty local data OR remote doesn't exist, push
-                if (syncDirty || !pullRes.ok) {
-                    await pushToDropbox(token);
-                }
+                if (syncDirty || !pullRes.ok) await pushToDropbox(token);
                 updateSyncDot();
-            } catch (e) {
-                console.warn("Initial sync error:", e);
-            }
+            } catch (e) {}
             isSyncing = false;
             setSyncing(false);
         }
@@ -897,15 +1002,12 @@
             if (!dropboxRefreshToken) return showCustomAlert("Dropbox not connected!", "⚠️");
             if (isSyncing) return showCustomAlert("Sync in progress...", "⏳");
             closeSyncModal();
-            isSyncing = true;
-            setSyncing(true);
+            isSyncing = true; setSyncing(true);
             const token = await ensureAccessToken();
             const result = await pullFromDropbox(token);
-            isSyncing = false;
-            setSyncing(false);
+            isSyncing = false; setSyncing(false);
             if (result.ok) {
                 showCustomAlert(`Pulled ${result.count} profile(s) from Dropbox!`, "⬇️");
-                // Re-render current view
                 showSection('input');
             } else {
                 if (result.reason === "not_found") showCustomAlert("No backup found in Dropbox. Try Push first.", "⚠️");
@@ -917,25 +1019,19 @@
             if (!dropboxRefreshToken) return showCustomAlert("Dropbox not connected!", "⚠️");
             if (isSyncing) return showCustomAlert("Sync in progress...", "⏳");
             closeSyncModal();
-            isSyncing = true;
-            setSyncing(true);
+            isSyncing = true; setSyncing(true);
             const token = await ensureAccessToken();
             const result = await pushToDropbox(token);
-            isSyncing = false;
-            setSyncing(false);
-            if (result.ok) {
-                showCustomAlert("Pushed to Dropbox!", "⬆️");
-            } else {
-                showCustomAlert("Push failed: " + result.reason, "⚠️");
-            }
+            isSyncing = false; setSyncing(false);
+            if (result.ok) showCustomAlert("Pushed to Dropbox!", "⬆️");
+            else showCustomAlert("Push failed: " + result.reason, "⚠️");
         }
 
         async function manualFullSync() {
             if (!dropboxRefreshToken) return showCustomAlert("Dropbox not connected!", "⚠️");
             if (isSyncing) return showCustomAlert("Sync in progress...", "⏳");
             closeSyncModal();
-            isSyncing = true;
-            setSyncing(true);
+            isSyncing = true; setSyncing(true);
             const token = await ensureAccessToken();
             const pullRes = await pullFromDropbox(token);
             let pushOk = false;
@@ -943,8 +1039,7 @@
                 const pushRes = await pushToDropbox(token);
                 pushOk = pushRes.ok;
             }
-            isSyncing = false;
-            setSyncing(false);
+            isSyncing = false; setSyncing(false);
             if (pullRes.ok || pushOk) {
                 showCustomAlert("Full sync complete!", "🔄");
                 showSection('input');
@@ -953,7 +1048,6 @@
             }
         }
 
-        /* Sync Modal */
         function openSyncModal() {
             const modal = document.getElementById('sync-modal');
             const statusEl = document.getElementById('sync-modal-status');
@@ -966,7 +1060,6 @@
                 ? `✅ Connected to Dropbox<br>Last sync: ${lastSyncText}`
                 : `❌ Not connected. Go to Settings → Connect Dropbox.`;
 
-            // Count cards
             let totalNotes = 0, totalLearned = 0;
             Object.values(profiles).forEach(p => {
                 totalNotes += Object.values(p.notes || {}).flat().length;
@@ -979,21 +1072,43 @@
                 <div class="sync-status-line"><span>Mastered</span><span>${totalLearned}</span></div>
                 <div class="sync-status-line"><span>Pending Changes</span><span>${syncDirty ? '⚠️ Yes' : '✅ No'}</span></div>
             `;
-
             modal.style.display = 'flex';
         }
         function closeSyncModal() { document.getElementById('sync-modal').style.display = 'none'; }
 
+        // ===== v6.4.2: Enhanced Exit =====
         async function handleExit() {
+            // Show overlay
+            const overlay = document.getElementById('exit-overlay');
+            const mainApp = document.getElementById('main-app');
+            const bottomBar = document.getElementById('bottom-bar');
+
+            // First: finish any pending sync
             if (dropboxRefreshToken && syncDirty) {
                 isSyncing = true;
                 setSyncing(true);
-                const token = await ensureAccessToken();
-                if (token) await pushToDropbox(token);
+                try {
+                    const token = await ensureAccessToken();
+                    if (token) await pushToDropbox(token);
+                } catch (e) {}
                 isSyncing = false;
                 setSyncing(false);
             }
-            showCustomAlert("Session ended. Data saved.", "👋");
+
+            // Try to close the window/tab (works only if opened by script — will silently fail otherwise)
+            try { window.close(); } catch (e) {}
+
+            // Show session-ended overlay
+            overlay.classList.add('show');
+
+            // Also try after a short delay (some browsers allow close if triggered by user gesture)
+            setTimeout(() => {
+                try { window.close(); } catch (e) {}
+            }, 200);
+        }
+
+        function reopenApp() {
+            document.getElementById('exit-overlay').classList.remove('show');
         }
 
         document.addEventListener('visibilitychange', () => {
@@ -1009,15 +1124,14 @@
                                 'Content-Type': 'application/octet-stream',
                                 'Dropbox-API-Arg': JSON.stringify({ path: DROPBOX_SYNC_PATH, mode: 'overwrite', autorename: false })
                             },
-                            body: payload,
-                            keepalive: true
+                            body: payload, keepalive: true
                         }).catch(() => {});
                     }
                 })();
             }
         });
 
-        /* ===== Existing App Functions ===== */
+        /* Existing functions */
         async function pasteFromClipboard() {
             try {
                 const text = await navigator.clipboard.readText();
@@ -1070,14 +1184,28 @@
             document.getElementById('custom-alert-modal').style.display = 'flex';
         }
         function closeCustomAlert() { document.getElementById('custom-alert-modal').style.display = 'none'; }
+
         function showCustomConfirm(callback) {
             confirmCallback = callback;
+            document.getElementById('custom-confirm-message').innerText = "This card will be permanently deleted.";
+            document.getElementById('custom-confirm-yes').innerText = "Delete";
             document.getElementById('custom-confirm-modal').style.display = 'flex';
         }
+
+        // ===== v6.4.2: Enhanced confirm with custom title/message =====
+        function showCustomConfirmWithText(title, message, callback) {
+            confirmCallback = callback;
+            document.getElementById('custom-confirm-message').innerText = message;
+            document.querySelector('#custom-confirm-modal h3').innerText = title;
+            document.getElementById('custom-confirm-yes').innerText = "Delete";
+            document.getElementById('custom-confirm-modal').style.display = 'flex';
+        }
+
         function closeCustomConfirm(result) {
             document.getElementById('custom-confirm-modal').style.display = 'none';
             if (confirmCallback) { confirmCallback(result); confirmCallback = null; }
         }
+
         document.addEventListener('selectionchange', () => {
             const sel = window.getSelection();
             const tool = document.getElementById('bold-tool');
@@ -1371,7 +1499,7 @@
             const data = JSON.stringify({ profiles, activeProfileId, learnedWords: getLearnedWords(), notes: getNotes() });
             const a = document.createElement("a");
             a.href = URL.createObjectURL(new Blob([data], {type: "application/json"}));
-            a.download = `SentVoc_v6.4.1_Backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `SentVoc_v6.4.2_Backup_${new Date().toISOString().split('T')[0]}.json`;
             a.click();
             localStorage.setItem('sentvoc_last_backup', Date.now().toString());
         }
